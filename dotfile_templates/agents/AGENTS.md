@@ -144,6 +144,9 @@ gh pr merge <n> --squash --delete-branch
 - Keep command output small: `git diff --stat`, `--name-only`, `| tail -20` for builds/tests.
 - Scratch files go in a temp/scratch directory, never in the repo, with task-specific names
   (several agents may share it).
+- Throwaway projects the user will run or keep using (practice labs, prototypes, demos) go in
+  their own folder under `~/Development/repos/<project-name>`: not the scratch dir (it gets
+  cleared), not `$HOME`, not inside another repo.
 - Use what the project already has (its cache, queue, flag system, error reporting) before
   adding new infrastructure. New services need an explicit go-ahead.
 - Note out-of-scope problems you notice; don't fix them in the current PR.
